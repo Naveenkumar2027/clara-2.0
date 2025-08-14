@@ -14,6 +14,9 @@ require('dotenv').config();
 const User = require('./models/User');
 const Call = require('./models/Call');
 const Conversation = require('./models/Conversation');
+const Visitor = require('./models/Visitor');
+const Appointment = require('./models/Appointment');
+const VisitLog = require('./models/VisitLog');
 
 // Import Gemini AI
 const { queryGemini } = require('./geminiApi');
@@ -25,6 +28,9 @@ const collegeRoutes = require('./routes/college');
 // Import n8n Integration
 const n8nRoutes = require('./routes/n8n');
 const N8nService = require('./services/n8nService');
+
+// Import visitor routes
+const visitorRoutes = require('./routes/visitor');
 
 // Initialize College AI
 const collegeAI = new CollegeAI();
@@ -622,11 +628,14 @@ io.on('connection', (socket) => {
 
 // API Routes
 
-// College AI routes
+// Use College AI routes
 app.use('/api/college', collegeRoutes);
 
-// n8n Integration routes
+// Use n8n routes
 app.use('/api/n8n', n8nRoutes);
+
+// Use visitor routes
+app.use('/api/visitor', visitorRoutes);
 
 // Authentication routes
 app.post('/api/auth/register', async (req, res) => {
@@ -757,6 +766,11 @@ app.get('/college-demo', (req, res) => {
   res.sendFile(__dirname + '/public/college-demo.html');
 });
 
+// Visitor check-in route
+app.get('/visitor', (req, res) => {
+  res.sendFile(__dirname + '/public/visitor.html');
+});
+
 // n8n test route
 app.get('/n8n-test', (req, res) => {
   res.sendFile(__dirname + '/public/n8n-test.html');
@@ -791,6 +805,7 @@ server.listen(PORT, () => {
   console.log(`👥 Staff Interface: http://localhost:${PORT}/staff`);
   console.log(`🎓 College Demo: http://localhost:${PORT}/college-demo`);
   console.log(`🔗 n8n Test Page: http://localhost:${PORT}/n8n-test`);
+  console.log(`👋 Visitor Check-in: http://localhost:${PORT}/visitor`);
   console.log(`🔧 API health check: http://localhost:${PORT}/api/health`);
   console.log(`🏫 College AI API: http://localhost:${PORT}/api/college/ask`);
   console.log(`🔗 n8n Integration API: http://localhost:${PORT}/api/n8n`);

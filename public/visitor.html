@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visitor Check-in | Clara AI</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+    <link rel="stylesheet" href="visitor-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    <h1>Clara</h1>
+                    <span class="subtitle">Visitor Check-in</span>
+                </div>
+                <div class="header-actions">
+                    <a href="/" class="home-link">
+                        <i class="fas fa-home"></i>
+                        Home
+                    </a>
+                    <a href="/staff" class="staff-link">
+                        <i class="fas fa-user-tie"></i>
+                        Staff Login
+                    </a>
+                    <div class="status-indicator">
+                        <div class="status-dot" id="statusDot"></div>
+                        <span id="statusText">Ready</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="steps-container">
+                <!-- Step indicators -->
+                <div class="steps-indicator">
+                    <div class="step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Registration</div>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Verification</div>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Check-in</div>
+                    </div>
+                    <div class="step" data-step="4">
+                        <div class="step-number">4</div>
+                        <div class="step-label">Confirmation</div>
+                    </div>
+                </div>
+
+                <!-- Step 1: Registration -->
+                <div class="step-content active" id="step1">
+                    <h2>Visitor Registration</h2>
+                    <p>Please provide your information to check in.</p>
+                    
+                    <form id="registrationForm" class="form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="purpose">Purpose of Visit</label>
+                            <select id="purpose" name="purpose" required>
+                                <option value="" disabled selected>Select purpose</option>
+                                <option value="meeting">Meeting</option>
+                                <option value="interview">Interview</option>
+                                <option value="delivery">Delivery</option>
+                                <option value="service">Service</option>
+                                <option value="tour">Tour</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group" id="otherPurposeGroup" style="display: none;">
+                            <label for="otherPurpose">Please specify</label>
+                            <input type="text" id="otherPurpose" name="otherPurpose">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="preferredLanguage">Preferred Language</label>
+                            <select id="preferredLanguage" name="preferredLanguage">
+                                <option value="english" selected>English</option>
+                                <option value="hindi">Hindi</option>
+                                <option value="kannada">Kannada</option>
+                                <option value="tamil">Tamil</option>
+                                <option value="telugu">Telugu</option>
+                                <option value="spanish">Spanish</option>
+                                <option value="french">French</option>
+                                <option value="german">German</option>
+                                <option value="chinese">Chinese</option>
+                                <option value="japanese">Japanese</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Continue</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Step 2: Verification -->
+                <div class="step-content" id="step2">
+                    <h2>Identity Verification</h2>
+                    <p>Please verify your identity to proceed.</p>
+                    
+                    <form id="verificationForm" class="form">
+                        <div class="form-group">
+                            <label for="idType">ID Type</label>
+                            <select id="idType" name="idType" required>
+                                <option value="" disabled selected>Select ID type</option>
+                                <option value="aadhar">Aadhar Card</option>
+                                <option value="pan">PAN Card</option>
+                                <option value="driving_license">Driving License</option>
+                                <option value="passport">Passport</option>
+                                <option value="voter_id">Voter ID</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="idNumber">ID Number</label>
+                            <input type="text" id="idNumber" name="idNumber" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="verificationMethod">Verification Method</label>
+                            <select id="verificationMethod" name="verificationMethod" required>
+                                <option value="" disabled selected>Select method</option>
+                                <option value="email">Email Verification</option>
+                                <option value="phone">Phone Verification</option>
+                                <option value="id">ID Verification</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group verification-code-group" style="display: none;">
+                            <label for="verificationCode">Verification Code</label>
+                            <div class="verification-code-container">
+                                <input type="text" id="verificationCode" name="verificationCode" maxlength="6" placeholder="Enter 6-digit code">
+                                <button type="button" id="sendCodeBtn" class="btn btn-secondary">Send Code</button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="backToStep1">Back</button>
+                            <button type="submit" class="btn btn-primary">Verify</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Step 3: Check-in -->
+                <div class="step-content" id="step3">
+                    <h2>Visitor Check-in</h2>
+                    <p>Please provide additional details for your visit.</p>
+                    
+                    <form id="checkinForm" class="form">
+                        <div class="form-group">
+                            <label for="meetingWith">Meeting With</label>
+                            <select id="meetingWith" name="meetingWith">
+                                <option value="" disabled selected>Select staff member</option>
+                                <!-- Staff members will be loaded dynamically -->
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="appointmentId">Appointment</label>
+                            <select id="appointmentId" name="appointmentId">
+                                <option value="" selected>No appointment</option>
+                                <!-- Appointments will be loaded dynamically if visitor has any -->
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="itemsCarried">Items Carried</label>
+                            <input type="text" id="itemsCarried" name="itemsCarried" placeholder="Laptop, bag, etc.">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="badgeNumber">Badge Number</label>
+                            <input type="text" id="badgeNumber" name="badgeNumber">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="backToStep2">Back</button>
+                            <button type="submit" class="btn btn-primary">Check In</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Step 4: Confirmation -->
+                <div class="step-content" id="step4">
+                    <div class="confirmation-container">
+                        <div class="confirmation-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        
+                        <h2>Check-in Successful!</h2>
+                        
+                        <div class="visitor-greeting" id="visitorGreeting">
+                            <!-- Personalized greeting will be displayed here -->
+                        </div>
+                        
+                        <div class="visitor-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Name:</span>
+                                <span class="detail-value" id="confirmName"></span>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <span class="detail-label">Badge Number:</span>
+                                <span class="detail-value" id="confirmBadge"></span>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <span class="detail-label">Check-in Time:</span>
+                                <span class="detail-value" id="confirmTime"></span>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <span class="detail-label">Meeting With:</span>
+                                <span class="detail-value" id="confirmMeeting"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="qr-code" id="qrCode">
+                            <!-- QR code will be generated here -->
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-primary" id="finishBtn">Finish</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat with Clara -->
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h3><i class="fas fa-robot"></i> Chat with Clara</h3>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <div class="message-content">
+                            <div class="message-text">
+                                Hi there! I'm Clara, your AI receptionist. How can I help you today?
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Type your message...">
+                    <button id="sendMessageBtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                    <button id="micBtn">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2023 Clara AI Receptionist. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Modal for errors and notifications -->
+    <div class="modal" id="notificationModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-icon" id="modalIcon">
+                <i class="fas fa-info-circle"></i>
+            </div>
+            <h3 id="modalTitle">Notification</h3>
+            <p id="modalMessage"></p>
+            <button class="btn btn-primary" id="modalOkBtn">OK</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="visitor-script.js"></script>
+</body>
+</html>
